@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#123e35" />
+    <meta
+      name="description"
+      content="公积金研究员：面向深圳职工的独立公积金应缴额测算工具。输入上年度工资，查看单位和个人每月、全年应缴多少。"
+    />
+    <title>公积金研究员｜深圳公积金应缴测算</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="./calculator.js" defer></script>
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#calculator">直接开始测算</a>
+
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="公积金研究员首页">
+        <span class="brand-mark" aria-hidden="true">研</span>
+        <span class="brand-copy">
+          <strong>公积金研究员</strong>
+          <small>深圳公积金独立测算</small>
+        </span>
+      </a>
+      <div class="policy-badge" aria-label="当前测算口径为2026至2027公积金年度">
+        <span aria-hidden="true"></span>
+        2026—2027 公积金年度
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="page-title">
+        <div class="hero-copy">
+          <p class="eyebrow">先算应缴，再看工资条</p>
+          <h1 id="page-title">
+            今年，公司该为我<br />
+            <span>缴多少公积金？</span>
+          </h1>
+          <p class="hero-intro">
+            不用研究条例。按你的实际情况输入工资，算出公司每月至少应缴多少，以及公积金账户会增加多少。
+          </p>
+          <ul class="trust-list" aria-label="工具特点">
+            <li>无需登录</li>
+            <li>工资不上传</li>
+            <li>依据现行规则测算</li>
+          </ul>
+        </div>
+
+        <div class="calculator-wrap">
+          <div class="formula-sample" aria-hidden="true">
+            <span>一条公式看懂</span>
+            <strong>120,000 ÷ 12 × 5%</strong>
+            <em>= 500 元 / 月</em>
+          </div>
+
+          <section class="calculator-panel" id="calculator" aria-labelledby="calculator-title">
+            <div class="panel-heading">
+              <div>
+                <p class="section-label">开始测算</p>
+                <h2 id="calculator-title">先告诉我，你属于哪种情况</h2>
+              </div>
+              <span class="test-tag">测试版</span>
+            </div>
+
+            <form id="calc-form" novalidate>
+              <fieldset class="scenario-set">
+                <legend class="sr-only">选择员工情形</legend>
+
+                <label class="scenario-option">
+                  <input type="radio" name="scenario" value="ongoing" checked />
+                  <span class="scenario-card">
+                    <strong>继续在职</strong>
+                    <small>2026 年前已在现单位工作</small>
+                  </span>
+                </label>
+
+                <label class="scenario-option">
+                  <input type="radio" name="scenario" value="new_worker" />
+                  <span class="scenario-card">
+                    <strong>新参加工作</strong>
+                    <small>此前从未工作过</small>
+                  </span>
+                </label>
+
+                <label class="scenario-option">
+                  <input type="radio" name="scenario" value="transfer" />
+                  <span class="scenario-card">
+                    <strong>新调入</strong>
+                    <small>此前工作过，今年加入新单位</small>
+                  </span>
+                </label>
+              </fieldset>
+
+              <div class="scenario-fields" data-scenario="ongoing">
+                <div class="field-group">
+                  <label for="ongoing-salary">2025 年税前工资总额</label>
+                  <p class="field-help">填写 2025 年在本单位实际发薪月份的工资合计，包含奖金、津贴等工资性收入。</p>
+                  <div class="money-field">
+                    <span aria-hidden="true">¥</span>
+                    <input
+                      id="ongoing-salary"
+                      name="ongoingSalary"
+                      type="text"
+                      inputmode="decimal"
+                      autocomplete="off"
+                      placeholder="例如 120000"
+                      aria-describedby="ongoing-salary-help"
+                    />
+                    <em>元</em>
+                  </div>
+                  <span class="sr-only" id="ongoing-salary-help">例如输入十二万元</span>
+                </div>
+
+                <div class="compact-field">
+                  <label for="ongoing-months">2025 年实际发薪月份</label>
+                  <div class="select-wrap">
+                    <select id="ongoing-months" name="ongoingMonths">
+                      <option value="12" selected>12 个月（全年）</option>
+                      <option value="11">11 个月</option>
+                      <option value="10">10 个月</option>
+                      <option value="9">9 个月</option>
+                      <option value="8">8 个月</option>
+                      <option value="7">7 个月</option>
+                      <option value="6">6 个月</option>
+                      <option value="5">5 个月</option>
+                      <option value="4">4 个月</option>
+                      <option value="3">3 个月</option>
+                      <option value="2">2 个月</option>
+                      <option value="1">1 个月</option>
+                    </select>
+                  </div>
+                  <p class="field-help">入职当月不满整月，也按一个发薪月份计算。</p>
+                </div>
+              </div>
+
+              <div class="scenario-fields" data-scenario="new_worker" hidden>
+                <div class="field-group">
+                  <label for="work-start-month">第一次参加工作的月份</label>
+                  <div class="select-wrap month-input-wrap">
+                    <input id="work-start-month" name="workStartMonth" type="month" min="2026-01" max="2026-12" value="2026-07" />
+                  </div>
+                  <p class="field-help" id="new-worker-timing">7 月不缴，从 8 月开始缴存。</p>
+                </div>
+
+                <div class="field-group">
+                  <label for="second-month-salary" id="second-month-label">参加工作第二个月的工资</label>
+                  <p class="field-help">不是预计年薪除以 12，而是开始缴存那个月的工资。</p>
+                  <div class="money-field">
+                    <span aria-hidden="true">¥</span>
+                    <input
+                      id="second-month-salary"
+                      name="secondMonthSalary"
+                      type="text"
+                      inputmode="decimal"
+                      autocomplete="off"
+                      placeholder="例如 8000"
+                    />
+                    <em>元</em>
+                  </div>
+                </div>
+              </div>
+
+              <div class="scenario-fields" data-scenario="transfer" hidden>
+                <div class="field-group">
+                  <label for="transfer-pay-month">新单位首次发薪月份</label>
+                  <div class="select-wrap month-input-wrap">
+                    <input id="transfer-pay-month" name="transferPayMonth" type="month" min="2026-01" max="2026-12" value="2026-10" />
+                  </div>
+                  <p class="field-help">从新单位发放工资的当月起缴存。</p>
+                </div>
+
+                <div class="field-group">
+                  <label for="transfer-salary">新单位首次发薪的工资</label>
+                  <p class="field-help">用新单位当月工资确定基数，不沿用原公司的缴存基数。</p>
+                  <div class="money-field">
+                    <span aria-hidden="true">¥</span>
+                    <input
+                      id="transfer-salary"
+                      name="transferSalary"
+                      type="text"
+                      inputmode="decimal"
+                      autocomplete="off"
+                      placeholder="例如 10000"
+                    />
+                    <em>元</em>
+                  </div>
+                </div>
+
+                <label class="check-row">
+                  <input id="is-partial-month" name="isPartialMonth" type="checkbox" />
+                  <span>
+                    <strong>首月工作不满整月</strong>
+                    <small>需要按 21.75 天折算全月核定工资</small>
+                  </span>
+                </label>
+
+                <div class="partial-fields" id="partial-fields" hidden>
+                  <div class="compact-field">
+                    <label for="paid-work-days">当月实际计薪工作日</label>
+                    <div class="unit-field">
+                      <input id="paid-work-days" name="paidWorkDays" type="text" inputmode="numeric" autocomplete="off" placeholder="例如 10" />
+                      <span>天</span>
+                    </div>
+                  </div>
+                  <p class="field-help">全月核定工资＝当月实发工资 ÷ 实际计薪工作日 × 21.75 天。</p>
+                </div>
+              </div>
+
+              <div class="rate-section">
+                <div class="rate-heading">
+                  <div>
+                    <label id="employer-rate-label">单位缴存比例</label>
+                    <p id="employer-rate-help">单位可在 5%—12% 中选择。先按最低的 5% 看。</p>
+                  </div>
+                  <output id="employer-rate-output" for="rate-options">5%</output>
+                </div>
+
+                <div class="rate-options" id="rate-options" role="radiogroup" aria-labelledby="employer-rate-label">
+                  <label><input type="radio" name="employerRate" value="5" checked /><span>5%</span></label>
+                  <label><input type="radio" name="employerRate" value="6" /><span>6%</span></label>
+                  <label><input type="radio" name="employerRate" value="7" /><span>7%</span></label>
+                  <label><input type="radio" name="employerRate" value="8" /><span>8%</span></label>
+                  <label><input type="radio" name="employerRate" value="9" /><span>9%</span></label>
+                  <label><input type="radio" name="employerRate" value="10" /><span>10%</span></label>
+                  <label><input type="radio" name="employerRate" value="11" /><span>11%</span></label>
+                  <label><input type="radio" name="employerRate" value="12" /><span>12%</span></label>
+                  <label class="unknown-rate-option">
+                    <input type="radio" name="employerRate" value="unknown" />
+                    <span>我不知道缴存比例</span>
+                  </label>
+                </div>
+
+                <div class="personal-rate-row" id="personal-rate-row">
+                  <label for="personal-rate">个人缴存比例</label>
+                  <div class="select-wrap personal-select">
+                    <select id="personal-rate" name="personalRate"></select>
+                  </div>
+                </div>
+                <p class="field-help">默认与单位比例一致。个人可自愿调高，但不能超过 12%；调高不会增加单位缴存额。</p>
+              </div>
+
+              <div class="form-error" id="form-error" role="alert" hidden></div>
+
+              <button class="calculate-button" type="submit">
+                <span>开始测算</span>
+                <span class="button-arrow" aria-hidden="true">↓</span>
+              </button>
+              <p class="privacy-note">
+                <span aria-hidden="true"></span>
+                工资只在当前浏览器内计算，不会发送到服务器。
+              </p>
+            </form>
+          </section>
+        </div>
+      </section>
+
+      <section class="result-section" id="result" aria-labelledby="result-title" hidden>
+        <div class="result-heading">
+          <div>
+            <p class="eyebrow">你的测算结果</p>
+            <h2 id="result-title">公司每月应缴</h2>
+          </div>
+          <p class="result-context" id="result-context"></p>
+        </div>
+
+        <article class="statement">
+          <div class="statement-main">
+            <p id="company-amount-label">按法定最低比例测算</p>
+            <div class="hero-amount"><span>¥</span><strong id="company-monthly">0</strong><em id="company-amount-suffix">/ 月</em></div>
+            <p class="amount-note" id="company-amount-note"></p>
+          </div>
+
+          <div class="account-lines">
+            <div>
+              <span>公司缴纳</span>
+              <strong id="line-company">¥0</strong>
+            </div>
+            <div>
+              <span>个人缴纳</span>
+              <strong id="line-personal">¥0</strong>
+            </div>
+            <div class="account-total">
+              <span>每月进入账户</span>
+              <strong id="line-total">¥0</strong>
+            </div>
+          </div>
+
+          <div class="period-total">
+            <div>
+              <p id="period-label">本公积金年度合计</p>
+              <small id="period-months"></small>
+            </div>
+            <div class="period-grid">
+              <p><span>公司</span><strong id="year-company">¥0</strong></p>
+              <p><span>个人</span><strong id="year-personal">¥0</strong></p>
+              <p><span>账户合计</span><strong id="year-total">¥0</strong></p>
+            </div>
+          </div>
+        </article>
+
+        <div class="explanation-grid">
+          <section class="ledger-section" aria-labelledby="base-title">
+            <p class="section-label">计算底稿</p>
+            <h3 id="base-title">你的缴存基数是这样来的</h3>
+            <ol class="calculation-steps">
+              <li>
+                <span>原始月工资基数</span>
+                <strong id="step-raw"></strong>
+                <small id="step-raw-note"></small>
+              </li>
+              <li>
+                <span>上下限修正</span>
+                <strong id="step-clamp"></strong>
+                <small id="step-clamp-note"></small>
+              </li>
+              <li>
+                <span>公司每月缴存</span>
+                <strong id="step-formula"></strong>
+                <small id="step-formula-note"></small>
+              </li>
+            </ol>
+          </section>
+
+          <section class="rule-section" aria-labelledby="rule-title">
+            <p class="section-label">规则与依据</p>
+            <h3 id="rule-title">这个结果按什么规则算</h3>
+            <ul class="rule-points" id="rule-points"></ul>
+            <details>
+              <summary>查看官方依据与更新日期</summary>
+              <div class="source-list">
+                <p>当前口径核对至 2026 年 12 月 27 日。</p>
+                <a href="https://zjj.sz.gov.cn/ztfw/zfgjj/zcfg/content/post_12819806.html" target="_blank" rel="noreferrer">《深圳市住房公积金管理办法》</a>
+                <a href="https://zjj.sz.gov.cn/ztfw/zfgjj/zcfg/content/post_12990519.html" target="_blank" rel="noreferrer">《住房公积金管理条例》2026 年修订版</a>
+                <a href="https://zjj.sz.gov.cn/zcjzts/content/post_12901580.html" target="_blank" rel="noreferrer">2026—2027 公积金年度缴存基数调整口径</a>
+                <a href="https://zjj.sz.gov.cn/hdjl/ywzs/gjj/jcl/content/post_12977661.html" target="_blank" rel="noreferrer">2026 年 9 月起新入职职工基数下限说明</a>
+                <a href="https://www.sz.gov.cn/cn/xxgk/zfxxgj/tjsj/tjgb/content/post_12907800.html" target="_blank" rel="noreferrer">深圳市统计局：2025 年城镇单位就业人员年平均工资</a>
+                <a href="https://shenzhen.chinatax.gov.cn/sztax/xxgk/tzgg/202609/c6b762960af44d4c855d8cd0e58646b1.shtml" target="_blank" rel="noreferrer">国家税务总局深圳市税务局 2026 年第 5 号通告</a>
+              </div>
+            </details>
+          </section>
+        </div>
+
+        <div class="result-actions">
+          <button class="secondary-button" id="share-result" type="button">复制测算摘要</button>
+          <button class="text-button" id="edit-inputs" type="button">修改输入</button>
+        </div>
+
+        <p class="estimate-note">
+          测试版按所选比例在本公积金年度保持不变估算，金额计算到分。若单位年内调整比例，调整前后的月份需分别计算。经批准降低比例或缓缴、按最低工资领取工资且个人免缴等特殊情形不在本次测算范围；实际缴存以单位申报及实际缴存记录为准。
+        </p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div>
+        <strong>公积金研究员</strong>
+        <p>独立第三方深圳公积金测算与政策科普工具，不代表任何官方渠道。</p>
+        <p class="footer-credit">
+          <span>© 2026 <b>moose</b></span>
+          <span>独立设计与开发</span>
+          <a class="footer-email" href="mailto:1277858234@qq.com" aria-label="发送邮件联系作者 moose：1277858234@qq.com">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+              <path d="m4 7 8 6 8-6"></path>
+            </svg>
+            <span>1277858234@qq.com</span>
+          </a>
+        </p>
+      </div>
+      <p class="footer-meta">当前为测试版 · 规则核对至 2026-12-27</p>
+    </footer>
+  </body>
+</html>
